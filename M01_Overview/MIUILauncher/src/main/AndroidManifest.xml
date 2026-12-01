@@ -32,5 +32,11 @@
             android:name=".base.TestUIWorkspaceKT"
             android:exported="false"
             android:theme="@style/Theme.Default" />
+
+        <!-- 示例界面：桌面图标拖拽排序(Compose) -->
+        <activity
+            android:name=".base.launcher.compose.TestUIWorkspaceCompose"
+            android:exported="false"
+            android:theme="@style/Theme.Workspace" />
     </application>
 </manifest>

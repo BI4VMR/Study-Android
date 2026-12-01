@@ -64,6 +64,8 @@ includeBuild("plugin")
 /* ----- 基础知识 ----- */
 include(":M01_Overview:C00_Temporary")
 include(":M01_Overview:C01_HelloWorld")
+include(":M01_Overview:C02_BTHID")
+include(":M01_Overview:C03_HIDHost")
 include(":M01_Overview:MIUILauncher")
 
 /* ----- 实用工具 ----- */

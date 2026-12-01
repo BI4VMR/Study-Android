@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">M01-车机HID自动连接</string>
+
+    <string name="notification_channel_name">HID Host 自动连接</string>
+    <string name="notification_channel_desc">保持车机自动连接蓝牙键盘/鼠标</string>
+    <string name="notification_title">HID Host 自动连接服务</string>
+    <string name="notification_text">正在监听并自动连接蓝牙 HID 设备</string>
+    <string name="notification_stop">停止</string>
+</resources>

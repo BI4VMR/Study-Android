@@ -27,6 +27,13 @@
             android:textAllCaps="false" />
 
         <Button
+            android:id="@+id/btnWorkspaceCompose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="桌面图标拖拽排序(Compose)"
+            android:textAllCaps="false" />
+
+        <Button
             android:id="@+id/btnResetKT"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">M01-蓝牙HID键鼠</string>
+
+    <string name="notification_channel_name">蓝牙 HID 服务</string>
+    <string name="notification_channel_desc">保持手机作为蓝牙键盘/鼠标运行</string>
+    <string name="notification_title">蓝牙 HID 键鼠运行中</string>
+    <string name="notification_text">应用退到后台后仍保持注册与连接</string>
+    <string name="notification_stop">停止</string>
+</resources>

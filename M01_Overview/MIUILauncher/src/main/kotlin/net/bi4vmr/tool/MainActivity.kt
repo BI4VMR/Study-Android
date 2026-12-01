@@ -6,6 +6,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import net.bi4vmr.tool.base.TestUIWorkspaceKT
 import net.bi4vmr.tool.base.launcher.LauncherDatabase
+import net.bi4vmr.tool.base.launcher.compose.TestUIWorkspaceCompose
 import net.bi4vmr.tool.databinding.MainActivityBinding
 
 class MainActivity : AppCompatActivity() {
@@ -18,6 +19,11 @@ class MainActivity : AppCompatActivity() {
         // 桌面图标拖拽排序(KT)
         binding.btnWorkspaceKT.setOnClickListener {
             startActivity(Intent(this, TestUIWorkspaceKT::class.java))
+        }
+
+        // 桌面图标拖拽排序(Compose)
+        binding.btnWorkspaceCompose.setOnClickListener {
+            startActivity(Intent(this, TestUIWorkspaceCompose::class.java))
         }
 
         // 重置布局数据

@@ -1,0 +1,66 @@
+@file:Suppress("UnstableApiUsage")
+
+val versionCompileSDK: Int = agp.versions.compileSdk.get().toInt()
+val versionTargetSDK: Int = agp.versions.targetSdk.get().toInt()
+val versionModuleCode: Int = agp.versions.moduleCode.get().toInt()
+val versionModuleName: String = agp.versions.moduleName.get()
+
+plugins {
+    alias(libKotlin.plugins.compose.compiler)
+    alias(libAndroid.plugins.application)
+    alias(libAndroid.plugins.kotlin)
+}
+
+android {
+    namespace = "net.bi4vmr.study"
+    compileSdk = versionCompileSDK
+
+    defaultConfig {
+        applicationId = "net.bi4vmr.study.overview.hidhost"
+        // BluetoothHidHost 从 Android 9.0（API 28）开始有完整的连接状态广播
+        minSdk = 28
+        targetSdk = versionTargetSDK
+        versionCode = versionModuleCode
+        versionName = versionModuleName
+    }
+
+    signingConfigs {
+        create("AOSP") {
+            storeFile =
+                file("${rootDir.absolutePath}${File.separator}misc${File.separator}keystore${File.separator}AOSP.keystore")
+            storePassword = "AOSPSystem"
+            keyAlias = "AOSPSystem"
+            keyPassword = "AOSPSystem"
+        }
+    }
+
+    buildTypes {
+        getByName("debug") {
+            signingConfig = signingConfigs.getByName("AOSP")
+        }
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("AOSP")
+        }
+    }
+
+    compileOptions {
+        // 指定Java源码编译目标版本
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
+    }
+
+    buildFeatures {
+        compose = true
+    }
+}
+
+dependencies {
+    implementation(libAndroid.bundles.appBaseKT)
+
+    // Jetpack Compose BOM
+    implementation(platform(libAndroid.compose.bom))
+    // Jetpack Compose 核心组件
+    implementation(libAndroid.bundles.compose.core)
+    // Jetpack Compose 调试工具
+    debugImplementation(libAndroid.compose.ui.tooling)
+}

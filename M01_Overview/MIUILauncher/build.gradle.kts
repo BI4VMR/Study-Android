@@ -7,6 +7,7 @@ val versionModuleCode: Int = agp.versions.moduleCode.get().toInt()
 val versionModuleName: String = agp.versions.moduleName.get()
 
 plugins {
+    alias(libKotlin.plugins.compose.compiler)
     alias(libAndroid.plugins.application)
     alias(libAndroid.plugins.kotlin)
 }
@@ -48,11 +49,19 @@ android {
         targetCompatibility = JavaVersion.VERSION_21
     }
 
-    viewBinding {
-        enable = true
+    buildFeatures {
+        viewBinding = true
+        compose = true
     }
 }
 
 dependencies {
     implementation(libAndroid.bundles.appBaseKT)
+
+    // Jetpack Compose BOM
+    implementation(platform(libAndroid.compose.bom))
+    // Jetpack Compose 核心组件
+    implementation(libAndroid.bundles.compose.core)
+    // Jetpack Compose 调试工具
+    debugImplementation(libAndroid.compose.ui.tooling)
 }
