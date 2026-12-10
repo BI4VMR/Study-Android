@@ -50,8 +50,8 @@ android {
 
     compileOptions {
         // 指定Java源码编译目标版本
-        sourceCompatibility = JavaVersion.VERSION_17
-        targetCompatibility = JavaVersion.VERSION_17
+        sourceCompatibility = JavaVersion.VERSION_21
+        targetCompatibility = JavaVersion.VERSION_21
     }
 
     buildFeatures {
@@ -81,6 +81,7 @@ android {
 dependencies {
     implementation(libKotlin.reflect)
     implementation(libAndroid.bundles.appBaseKT)
+    implementation(privateLibAndroid.ability.framework)
 
     testImplementation(libJava.junit4)
     testImplementation(libKotlin.ktx.coroutines.test)
