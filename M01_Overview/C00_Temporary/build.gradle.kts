@@ -7,6 +7,7 @@ val versionModuleCode: Int = agp.versions.moduleCode.get().toInt()
 val versionModuleName: String = agp.versions.moduleName.get()
 
 plugins {
+    alias(libKotlin.plugins.compose.compiler)
     alias(libAndroid.plugins.application)
     alias(libAndroid.plugins.kotlin)
 }
@@ -56,6 +57,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        compose = true
     }
 
     testOptions {
@@ -79,9 +81,13 @@ android {
 }
 
 dependencies {
+    implementation(privateLibAndroid.ability.framework)
+
     implementation(libKotlin.reflect)
     implementation(libAndroid.bundles.appBaseKT)
-    implementation(privateLibAndroid.ability.framework)
+    implementation(platform(libAndroid.compose.bom))
+    implementation(libAndroid.bundles.compose.core)
+    debugImplementation(libAndroid.compose.ui.tooling)
 
     testImplementation(libJava.junit4)
     testImplementation(libKotlin.ktx.coroutines.test)
